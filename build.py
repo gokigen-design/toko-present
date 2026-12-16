@@ -130,6 +130,7 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 .act .for{margin:0 0 12px;padding:10px 14px;background:var(--blush-pale);border-left:4px solid var(--gear)}
 .act .for b{display:block;color:var(--rose);font-size:15px}
 .act ul{margin:0 0 16px;padding-left:1.3em}
+.live-illust{display:block;width:100%;max-width:520px;height:auto;margin:24px auto 0}
 .footer{padding:32px 0 40px;text-align:center;font-size:14px;background:var(--bg)}
 .footer p{margin:0}
 @media (min-width:720px){body{font-size:17px}h1{font-size:36px}h2{font-size:30px}h3{font-size:20px}
@@ -353,6 +354,22 @@ def para(x):
         return '<ul>' + ''.join(f'<li>{escape(i)}</li>' for i in x[1]) + '</ul>'
     return f'<p>{escape(x)}</p>'
 
+def live_svg():
+    # コラボLIVE（オンライン対談）の絵：4分割の画面と再生ボタン。実際の画面は使わない
+    tiles = [(20, 52, '#F2C1A8'), (204, 52, '#EBBEBE'), (20, 156, '#E9DDD6'), (204, 156, '#F7DCDC')]
+    parts = ['<rect x="8" y="8" width="384" height="256" fill="#FFFFFF" stroke="#E4D8D2" stroke-width="2"/>',
+             '<rect x="8" y="8" width="384" height="32" fill="#A5897A"/>']
+    for i, c in enumerate(('#FFFFFF', '#F2C1A8', '#E09B9B')):
+        parts.append(f'<rect x="{24 + i * 18}" y="20" width="10" height="10" fill="{c}"/>')
+    for x, y, c in tiles:
+        parts.append(f'<rect x="{x}" y="{y}" width="176" height="96" fill="{c}"/>')
+        cx = x + 88
+        parts.append(f'<circle cx="{cx}" cy="{y + 40}" r="18" fill="#FFFFFF" opacity=".9"/>')
+        parts.append(f'<path d="M{cx - 34} {y + 96} Q{cx - 34} {y + 62} {cx} {y + 62} Q{cx + 34} {y + 62} {cx + 34} {y + 96} Z" fill="#FFFFFF" opacity=".9"/>')
+    parts.append('<circle cx="200" cy="152" r="34" fill="#D9505F"/><path d="M190 134 L216 152 L190 170 Z" fill="#FFFFFF"/>')
+    return ('<svg class="live-illust" viewBox="0 0 400 272" role="img" aria-label="オンラインで対談している画面の絵">'
+            + ''.join(parts) + '</svg>')
+
 def build_collab():
     (DIST / 'collab-live').mkdir(exist_ok=True)
     jump = ''.join(f'<li><a href="#live{i}">{escape(t)}</a></li>' for i, (t, *_) in enumerate(LIVES, 1))
@@ -372,6 +389,7 @@ def build_collab():
 <span class="kicker">ママの勉強</span>
 <h1>コラボLIVE<br>コレクション</h1>
 <p>好評だったコラボLIVE3本を、動画とまとめでもう一度見られます。</p>
+{live_svg()}
 <ul class="jump">{jump}</ul>
 <a class="back" href="../">プレゼントの一覧へ戻る</a>
 </div></header>

@@ -115,6 +115,7 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 .act .for{margin:0 0 12px;padding:10px 14px;background:var(--blush-pale);border-left:4px solid var(--gear)}
 .act .for b{display:block;color:var(--rose);font-size:15px}
 .act ul{margin:0 0 16px;padding-left:1.3em}
+.live-illust{display:block;width:100%;max-width:520px;height:auto;margin:24px auto 0}
 .footer{padding:32px 0 40px;text-align:center;font-size:14px;background:var(--bg)}
 .footer p{margin:0}
 @media (min-width:720px){body{font-size:17px}h1{font-size:36px}h2{font-size:30px}h3{font-size:20px}
