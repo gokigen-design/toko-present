@@ -113,7 +113,7 @@ details.point[open] summary::after{content:"−"}
 details.point .body{padding:0 4px 20px}
 details.point ul{margin:0 0 16px;padding-left:1.4em}
 .points-label{margin:32px 0 8px;font-weight:700;color:var(--mocha)}
-.card-img{display:block;width:calc(100% + 40px);max-width:none;margin:-20px -20px 16px;aspect-ratio:4/3;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.card-img{display:block;width:calc(100% + 40px);max-width:none;margin:-20px -20px 16px;aspect-ratio:3/2;object-fit:cover;object-position:center;border-bottom:1px solid var(--line)}
 .effect{margin:0 0 8px;border:1px solid var(--line);background:var(--white)}
 .effect summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:12px 18px;cursor:pointer;list-style:none;font-weight:700;font-size:17px;line-height:1.6;color:var(--brown)}
 .effect summary::-webkit-details-marker{display:none}
@@ -258,7 +258,7 @@ def tools(audio, pdf, extra_links=()):
 </div>"""
 
 def thumb(name, alt):
-    return f'<img class="card-img" src="assets/thumbs/{name}.webp" alt="{escape(alt)}" width="800" height="600" loading="lazy">'
+    return f'<img class="card-img" src="assets/thumbs/{name}.webp" alt="{escape(alt)}" width="1200" height="800" loading="lazy">'
 
 def gift_card(label, chip_cls, title, wall, url, btn, external):
     target = ' target="_blank" rel="noopener"' if external else ''
