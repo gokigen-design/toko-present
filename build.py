@@ -10,7 +10,7 @@ ROOT = Path(__file__).parent
 DIST = ROOT / 'dist'
 
 SITE_TITLE = '絵本から広がる 連動プレゼント5選'  # 仮の名前。決まったらここだけ変える
-RT_URL = 'https://toko-3days-archive.pages.dev/read-and-talk/'
+RT_URL = 'https://read-and-talk.pages.dev/'
 
 CSS = """
 :root{--bg:#F5F3F1;--white:#fff;--mocha:#A5897A;--brown:#4A3F38;--rose:#D9505F;--rose-btn:#D4566A;
@@ -108,10 +108,27 @@ details.point[open] summary::after{content:"−"}
 details.point .body{padding:0 4px 20px}
 details.point ul{margin:0 0 16px;padding-left:1.4em}
 .points-label{margin:32px 0 8px;font-weight:700;color:var(--mocha)}
+.card-img{display:block;width:calc(100% + 40px);max-width:none;margin:-20px -20px 16px;aspect-ratio:4/3;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.effect{margin:0 0 8px;border:1px solid var(--line);background:var(--white)}
+.effect summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:12px 18px;cursor:pointer;list-style:none;font-weight:700;font-size:17px;line-height:1.6;color:var(--brown)}
+.effect summary::-webkit-details-marker{display:none}
+.effect summary::after{content:"＋";flex:none;color:var(--rose);font-size:20px}
+.effect[open] summary::after{content:"−"}
+.effect .body{padding:0 18px 18px}
+.effect ul{margin:0;padding-left:1.3em}
+.effect li+li{margin-top:8px}
+.acts{display:grid;gap:20px;margin-top:32px}
+.act{border:1px solid var(--line);background:var(--white)}
+.act img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line)}
+.act .in{padding:20px}
+.act h3{font-size:22px;margin-bottom:10px}
+.act .for{margin:0 0 12px;padding:10px 14px;background:var(--blush-pale);border-left:4px solid var(--gear)}
+.act .for b{display:block;color:var(--rose);font-size:15px}
+.act ul{margin:0 0 16px;padding-left:1.3em}
 .footer{padding:32px 0 40px;text-align:center;font-size:14px;background:var(--bg)}
 .footer p{margin:0}
 @media (min-width:720px){body{font-size:17px}h1{font-size:36px}h2{font-size:30px}h3{font-size:20px}
-.key strong{font-size:88px}.cards{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr 1fr}
+.key strong{font-size:88px}.cards{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr 1fr}.acts{grid-template-columns:1fr 1fr}
 .section{padding:80px 0}.wow{font-size:38px}}
 """
 
@@ -222,9 +239,9 @@ HAIR_PLAY = [
 GIFTS = [
     ('絵本', 'chip--axis', '絵本リスト35冊', 'どんなレベルの絵本がいいかわからない…', 'https://toko-ehon-35.pages.dev/', '絵本リストを見る', True),
     ('動画', '', '英語動画22選', '理解できる動画が分からない？', 'https://toko-video-22.pages.dev/', '動画22選を見る', True),
-    ('アクティビティ・語りかけ', '', 'マグネット遊び', '工作何したら？英語で声かけできない', 'magnet/', 'マグネット遊びを見る', False),
-    ('アクティビティ・語りかけ', '', '紙のヘアカット遊び', '工作何したら？英語で声かけできない', 'haircut/', 'ヘアカット遊びを見る', False),
+    ('アクティビティ・語りかけ', '', 'マグネット遊び・ヘアカット遊び', '工作何したら？英語で声かけできない', 'activity/', 'アクティビティを見る', False),
 ]
+THUMBS = {'絵本リスト35冊': 'ehon', '英語動画22選': 'video'}
 
 def tools(audio, pdf, extra_links=()):
     links = ''.join(f'<a class="btn btn--mocha" href="{escape(u)}" target="_blank" rel="noopener noreferrer">{escape(t)}</a>' for t, u in extra_links)
@@ -234,9 +251,13 @@ def tools(audio, pdf, extra_links=()):
 <div class="tool"><h3>フレーズを保存する</h3><a class="btn" href="../assets/{pdf}" target="_blank" rel="noopener">フレーズのPDFを開く</a>{links}</div>
 </div>"""
 
+def thumb(name, alt):
+    return f'<img class="card-img" src="assets/thumbs/{name}.webp" alt="{escape(alt)}" width="800" height="600" loading="lazy">'
+
 def gift_card(label, chip_cls, title, wall, url, btn, external):
     target = ' target="_blank" rel="noopener"' if external else ''
-    return (f'<article class="card"><span class="chip {chip_cls}">{escape(label)}</span><h3>{escape(title)}</h3>'
+    img = thumb(THUMBS.get(title, 'activity'), title)
+    return (f'<article class="card">{img}<span class="chip {chip_cls}">{escape(label)}</span><h3>{escape(title)}</h3>'
             f'<p class="wall"><b>こんな壁に</b><br>{escape(wall)}</p>'
             f'<a class="btn" href="{url}"{target}>{escape(btn)}</a></article>')
 
@@ -248,12 +269,12 @@ def build():
     (DIST / 'assets' / 'site.css').write_text(CSS.strip() + '\n')
 
     cards = ''.join(gift_card(*g) for g in GIFTS)
-    cards += ('<article class="card"><span class="chip chip--mama">ママの勉強</span><h3>コラボLIVEコレクション</h3>'
+    cards += ('<article class="card">' + thumb('collab', 'コラボLIVEの様子') + '<span class="chip chip--mama">ママの勉強</span><h3>コラボLIVEコレクション</h3>'
               '<p class="wall">好評だったコラボLIVE3本を、動画とまとめで見られます。</p>'
               '<a class="btn" href="collab-live/">コラボLIVEコレクションを見る</a></article>')
 
     home = f"""<header class="hero"><div class="inner">
-<span class="kicker">トコからのプレゼント</span>
+<span class="kicker">3days講座 参加者限定プレゼント</span>
 <h1>{escape(SITE_TITLE)}</h1>
 <p class="key"><small>変化の鍵は</small><strong>「連動」</strong></p>
 </div></header>
@@ -289,7 +310,7 @@ def build():
 <li><span class="n">5</span><span>グループ相談会</span></li>
 <li><span class="n">6</span><span>専用チャット相談</span></li>
 </ol>
-<a class="btn btn--float" href="{RT_URL}" target="_blank" rel="noopener">Read &amp; Talkの説明会を見る</a>
+<a class="btn btn--float" href="{RT_URL}" target="_blank" rel="noopener">Read &amp; Talkについて詳しく見る</a>
 </div></section>
 </main>"""
     (DIST / 'index.html').write_text(page(SITE_TITLE, home))
@@ -299,7 +320,7 @@ def build():
         btn = f'<p style="margin:16px 0 0"><a class="btn btn--mocha" href="{link[1]}" target="_blank" rel="noopener noreferrer">{escape(link[0])}</a></p>' if link else ''
         steps += f'<div class="step"><h3><span class="no">{no}</span>{escape(title)}</h3>{phrases(items)}{btn}</div>'
     mag = f"""<header class="subhero"><div class="inner">
-<span class="kicker">アクティビティ・語りかけ</span>
+<span class="kicker"><a href="../activity/">親子で遊ぶアクティビティ</a></span>
 <h1>マグネット遊びの<br>英語フレーズ</h1>
 <p>マグネット遊びの時に使えるフレーズです。</p>
 {tools('magnet-phrases.mp3', 'magnet-phrases.pdf')}
@@ -309,10 +330,11 @@ def build():
 <div class="caution"><p>小さな磁石は、口に入れると危険です。遊ぶときは、必ず大人がそばで見ていてください。</p></div>
 <a class="back" href="../">プレゼントの一覧へ戻る</a>
 </div></section></main>"""
+    mag = mag.replace('<a class="back" href="../">プレゼントの一覧へ戻る</a>', '<a class="back" href="../activity/">アクティビティの入口へ戻る</a>')
     (DIST / 'magnet' / 'index.html').write_text(page('マグネット遊びの英語フレーズ｜' + SITE_TITLE, mag, 1))
 
     hair = f"""<header class="subhero"><div class="inner">
-<span class="kicker">アクティビティ・語りかけ</span>
+<span class="kicker"><a href="../activity/">親子で遊ぶアクティビティ</a></span>
 <h1>英語×工作をしよう！<br>ヘアカット遊び</h1>
 <p>Let's be a hairdresser! Paper haircutting activity</p>
 {tools('haircut-phrases.mp3', 'haircut-phrases.pdf', [('工作の動画（スーパーシンプル）', 'https://youtu.be/pbW-ijqedlo'), ('工作ワークシートPDF', 'https://tocomama.com/ehon/wp-content/uploads/2024/06/caities-classroom-game-craft-haircut.pdf')])}
@@ -324,6 +346,7 @@ def build():
 <div class="step"><h3><span class="no">2</span>ヘアカットで遊ぶときの声かけ</h3>{phrases(HAIR_PLAY)}</div>
 <a class="back" href="../">プレゼントの一覧へ戻る</a>
 </div></section></main>"""
+    hair = hair.replace('<a class="back" href="../">プレゼントの一覧へ戻る</a>', '<a class="back" href="../activity/">アクティビティの入口へ戻る</a>')
     (DIST / 'haircut' / 'index.html').write_text(page('ヘアカット遊びの英語フレーズ｜' + SITE_TITLE, hair, 1))
 
 def para(x):
@@ -358,7 +381,49 @@ def build_collab():
 </main>"""
     (DIST / 'collab-live' / 'index.html').write_text(page('コラボLIVEコレクション｜' + SITE_TITLE, body, 1))
 
+def build_activity():
+    (DIST / 'activity').mkdir(exist_ok=True)
+    body = """<header class="subhero"><div class="inner">
+<span class="kicker">アクティビティ・語りかけ</span>
+<h1>親子で遊ぶ<br>英語アクティビティ</h1>
+<p>絵本で出会ったことばを、遊びの中で使ってみる。おうちにあるもので、今日からできる2つの遊びです。</p>
+<details class="effect">
+<summary>アクティビティで、どんな効果があるの？</summary>
+<div class="body"><ul>
+<li>親子で声をかけ合いながら、楽しく英語に触れられる</li>
+<li>遊びの中で同じフレーズを何度も使うので、ことばが残りやすい</li>
+<li>絵本・動画・語りかけとつながって、連動の効果が大きくなる</li>
+</ul></div>
+</details>
+<a class="back" href="../">プレゼントの一覧へ戻る</a>
+</div></header>
+<main><section class="section"><div class="inner">
+<h2 class="center">どちらから始める？</h2>
+<div class="acts">
+<article class="act">
+<img src="../assets/magnet-illust.webp" alt="磁石とクリップの絵" width="600" height="450" loading="lazy">
+<div class="in">
+<h3>マグネット遊び</h3>
+<p class="for"><b>こんな子におすすめ</b>絵の具やお絵描きが好きな子。ハサミを使う前の小さな子も</p>
+<ul><li>磁石にくっ付くものを探そう</li><li>マグネット迷路</li><li>マグネット魚釣り</li><li>マグネットアート（絵の具）</li></ul>
+<a class="btn" href="../magnet/">マグネット遊びを見る</a>
+</div></article>
+<article class="act">
+<img src="../assets/haircut-photo.webp" alt="紙で作ったヘアカットのキャラクター" width="488" height="496" loading="lazy">
+<div class="in">
+<h3>紙のヘアカット遊び</h3>
+<p class="for"><b>こんな子におすすめ</b>ハサミが使える子。チョキチョキ切るのが好きな子</p>
+<ul><li>工作の動画とワークシート</li><li>作るときの声かけ</li><li>ヘアカットで遊ぶときの声かけ</li></ul>
+<a class="btn" href="../haircut/">ヘアカット遊びを見る</a>
+</div></article>
+</div>
+<p class="center" style="margin-top:24px">どちらも、トコの声かけ音声とフレーズのPDFつきです。</p>
+<div class="center"><a class="back" href="../">プレゼントの一覧へ戻る</a></div>
+</div></section></main>"""
+    (DIST / 'activity' / 'index.html').write_text(page('親子で遊ぶ英語アクティビティ｜' + SITE_TITLE, body, 1))
+
 if __name__ == '__main__':
+    build_activity()
     build_collab()
     build()
     print('built')
