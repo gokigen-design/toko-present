@@ -4,6 +4,7 @@
 import math
 from pathlib import Path
 from html import escape
+from collab_data import LIVES
 
 ROOT = Path(__file__).parent
 DIST = ROOT / 'dist'
@@ -87,6 +88,26 @@ background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent)
 .phrases .ja{display:block;margin-top:4px}
 .caution{margin-top:28px;padding:16px 20px;background:var(--blush-pale);border-left:4px solid var(--gear)}
 .caution p{margin:0}
+.jump{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:8px}
+.jump a{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 18px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gear);text-decoration:none;font-weight:700}
+.jump a::after{content:"";flex:none;width:8px;height:8px;margin-left:12px;border-right:2px solid var(--rose);border-bottom:2px solid var(--rose);transform:rotate(45deg)}
+.live{padding:64px 0;border-top:1px solid var(--line)}
+.live:nth-of-type(even){background:var(--bg)}
+.live .num{display:block;margin-bottom:8px;color:var(--rose);font-weight:700;font-size:15px;letter-spacing:.08em}
+.video{position:relative;aspect-ratio:16/9;margin:0 0 24px;background:var(--brown)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.guest{margin:24px 0;padding:18px 20px;background:var(--blush-pale);border-left:4px solid var(--gear)}
+.guest b{display:block;margin-bottom:6px;color:var(--rose);font-family:"Shippori Mincho B1",serif;font-size:18px}
+.guest p{margin:0}
+details.point{border-top:1px solid var(--line)}
+details.point:last-of-type{border-bottom:1px solid var(--line)}
+details.point summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 4px;cursor:pointer;list-style:none;font-weight:700;font-size:17px;line-height:1.6}
+details.point summary::-webkit-details-marker{display:none}
+details.point summary::after{content:"＋";flex:none;color:var(--rose);font-size:20px}
+details.point[open] summary::after{content:"−"}
+details.point .body{padding:0 4px 20px}
+details.point ul{margin:0 0 16px;padding-left:1.4em}
+.points-label{margin:32px 0 8px;font-weight:700;color:var(--mocha)}
 .footer{padding:32px 0 40px;text-align:center;font-size:14px;background:var(--bg)}
 .footer p{margin:0}
 @media (min-width:720px){body{font-size:17px}h1{font-size:36px}h2{font-size:30px}h3{font-size:20px}
@@ -228,8 +249,8 @@ def build():
 
     cards = ''.join(gift_card(*g) for g in GIFTS)
     cards += ('<article class="card"><span class="chip chip--mama">ママの勉強</span><h3>コラボLIVEコレクション</h3>'
-              '<p class="wall">好評だったコラボLIVEを、まとめて見られます。</p>'
-              '<span class="btn btn--off">準備中</span></article>')
+              '<p class="wall">好評だったコラボLIVE3本を、動画とまとめで見られます。</p>'
+              '<a class="btn" href="collab-live/">コラボLIVEコレクションを見る</a></article>')
 
     home = f"""<header class="hero"><div class="inner">
 <span class="kicker">トコからのプレゼント</span>
@@ -305,6 +326,39 @@ def build():
 </div></section></main>"""
     (DIST / 'haircut' / 'index.html').write_text(page('ヘアカット遊びの英語フレーズ｜' + SITE_TITLE, hair, 1))
 
+def para(x):
+    if isinstance(x, tuple) and x[0] == 'list':
+        return '<ul>' + ''.join(f'<li>{escape(i)}</li>' for i in x[1]) + '</ul>'
+    return f'<p>{escape(x)}</p>'
+
+def build_collab():
+    (DIST / 'collab-live').mkdir(exist_ok=True)
+    jump = ''.join(f'<li><a href="#live{i}">{escape(t)}</a></li>' for i, (t, *_) in enumerate(LIVES, 1))
+    lives = ''
+    for i, (title, vid, intro, guest, points) in enumerate(LIVES, 1):
+        pts = ''.join(f'<details class="point"><summary>{escape(h)}</summary><div class="body">{"".join(para(x) for x in body)}</div></details>' for h, body in points)
+        lives += f"""<section class="live" id="live{i}"><div class="inner">
+<span class="num">LIVE {i:02d}</span>
+<h2>{escape(title)}</h2>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{escape(title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+{''.join(para(x) for x in intro)}
+<div class="guest"><b>{escape(guest[0])}</b><p>{escape(guest[1])}</p></div>
+<p class="points-label">LIVEのまとめ（タップで開きます）</p>
+{pts}
+</div></section>"""
+    body = f"""<header class="subhero"><div class="inner">
+<span class="kicker">ママの勉強</span>
+<h1>コラボLIVE<br>コレクション</h1>
+<p>好評だったコラボLIVE3本を、動画とまとめでもう一度見られます。</p>
+<ul class="jump">{jump}</ul>
+<a class="back" href="../">プレゼントの一覧へ戻る</a>
+</div></header>
+<main>{lives}
+<section class="section"><div class="inner center"><a class="back" href="../">プレゼントの一覧へ戻る</a></div></section>
+</main>"""
+    (DIST / 'collab-live' / 'index.html').write_text(page('コラボLIVEコレクション｜' + SITE_TITLE, body, 1))
+
 if __name__ == '__main__':
+    build_collab()
     build()
     print('built')
