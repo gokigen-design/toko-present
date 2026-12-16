@@ -9,7 +9,7 @@ from collab_data import LIVES
 ROOT = Path(__file__).parent
 DIST = ROOT / 'dist'
 
-SITE_TITLE = '絵本から広がる 連動プレゼント5選'  # 仮の名前。決まったらここだけ変える
+SITE_TITLE = 'おうち英語ギフトボックス'  # 2026/12/16 あやさん決定
 RT_URL = 'https://read-and-talk.pages.dev/'
 
 CSS = """
@@ -34,6 +34,7 @@ font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:20px;line-heigh
 .kicker{display:block;margin-bottom:10px;color:var(--rose);font-weight:700;font-size:15px;letter-spacing:.08em}
 .hero{background:var(--bg);padding:56px 0 48px;text-align:center}
 .hero h1{margin-bottom:28px}
+.role{margin:20px 0 0;font-size:17px;line-height:1.9;font-weight:700}
 .key{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:700;line-height:1.3}
 .key small{display:block;font-size:22px;margin-bottom:6px}
 .key strong{display:block;font-size:64px;letter-spacing:.12em;color:var(--brown)}
@@ -275,17 +276,10 @@ def build():
 
     home = f"""<header class="hero"><div class="inner">
 <span class="kicker">3days講座 参加者限定プレゼント</span>
-<h1>{escape(SITE_TITLE)}</h1>
-<p class="key"><small>変化の鍵は</small><strong>「連動」</strong></p>
+<h1>おうち英語<br>ギフトボックス</h1>
+<p class="role">おうち英語の最初の壁に、<br>今日からすぐ使える形で答える<br>5つのプレゼントです。</p>
 </div></header>
 <main>
-<section class="section"><div class="inner center">
-<p class="why">なぜ、英語苦手でも<br>なぜ、始めるのが遅くても</p>
-<p class="wow">こんなに効果が出るの？</p>
-<span class="band">「絵本」を軸に<br>「連動」させる</span>
-{gears_svg()}
-<p>絵本を軸に進めるから<br>親子で楽しく続けられる</p>
-</div></section>
 <section class="section section--bg"><div class="inner">
 <h2 class="center">ステップ１で<br>立ちはだかる壁</h2>
 <ul class="walls">
@@ -293,10 +287,10 @@ def build():
 <li>理解できる動画が分からない？</li>
 <li>工作何したら？英語で声かけできない</li>
 </ul>
-<p>このサイトの5つのプレゼントは、この壁に1つずつ答えるものです。絵本・動画・アクティビティ・語りかけを、おうちで今日から連動させてみてください。</p>
+<p>このギフトボックスの5つのプレゼントは、この壁に1つずつ答えるものです。</p>
 </div></section>
 <section class="section"><div class="inner">
-<h2 class="center">連動プレゼント5選</h2>
+<h2 class="center">ギフトボックスの中身</h2>
 <div class="cards">{cards}</div>
 </div></section>
 <section class="section section--blush"><div class="inner">
@@ -392,7 +386,6 @@ def build_activity():
 <div class="body"><ul>
 <li>親子で声をかけ合いながら、楽しく英語に触れられる</li>
 <li>遊びの中で同じフレーズを何度も使うので、ことばが残りやすい</li>
-<li>絵本・動画・語りかけとつながって、連動の効果が大きくなる</li>
 </ul></div>
 </details>
 <a class="back" href="../">プレゼントの一覧へ戻る</a>
