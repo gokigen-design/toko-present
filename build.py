@@ -1,72 +1,100 @@
 # トコさんのプレゼントまとめサイトを組み立てる（2026/12/16）
-# 文章はとこさんのPDFの言葉をそのまま使う。作り直すときは python3 build.py
+# 文章はとこさんのPDF・Day3スライドの言葉をそのまま使う。作り直すときは python3 build.py
+# 色と言葉の元：Canva「【Day3最終】2026年3 DAY3」の「変化の鍵は連動」「絵本を軸に連動させる」の各スライド
+import math
 from pathlib import Path
 from html import escape
 
 ROOT = Path(__file__).parent
 DIST = ROOT / 'dist'
 
-SITE_TITLE = 'トコのおうち英語プレゼント'  # 仮の名前。決まったらここだけ変える
+SITE_TITLE = '絵本から広がる 連動プレゼント5選'  # 仮の名前。決まったらここだけ変える
+RT_URL = 'https://toko-3days-archive.pages.dev/read-and-talk/'
 
 CSS = """
-:root{--white:#fff;--pale:#F2FBFD;--cream:#FFFBEE;--pink:#EE5960;--turquoise:#23B7C8;--blue:#168FCC;
---purple:#8E4AA3;--yellow:#F8C83E;--green:#66B84B;--ink:#46545A;--deep:#176F91;--line:#D5E6EA;}
+:root{--bg:#F5F3F1;--white:#fff;--mocha:#A5897A;--brown:#4A3F38;--rose:#D9505F;--rose-btn:#D4566A;
+--gear:#E09B9B;--peach:#F2C1A8;--blush:#EBBEBE;--blush-pale:#FBF1F1;--line:#E4D8D2;}
+/* ピンクの元：Day3スライド「正しい方法で実践しているかどうか」（ローズ・くすみピンクの箱・淡いピンクの矢印） */
 *,*::before,*::after{box-sizing:border-box;border-radius:0}
-body{margin:0;color:var(--ink);background:var(--white);font-family:"Zen Kaku Gothic New","Yu Gothic",sans-serif;
+body{margin:0;color:var(--brown);background:var(--white);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
 font-size:16px;line-height:1.9;word-break:auto-phrase;overflow-wrap:break-word}
 a{color:inherit}img{display:block;max-width:100%;height:auto}
-h1,h2,h3{color:var(--deep);font-family:"M PLUS Rounded 1c","Yu Gothic",sans-serif;font-weight:800;line-height:1.45;margin:0 0 20px}
-h1{font-size:32px}h2{font-size:26px}h3{font-size:19px;margin-bottom:12px}
+h1,h2,h3{font-family:"Shippori Mincho B1","Yu Mincho",serif;font-weight:700;line-height:1.5;margin:0 0 20px;color:var(--brown)}
+h1{font-size:30px}h2{font-size:26px}h3{font-size:19px;margin-bottom:10px}
 p{margin:0 0 16px}
 .inner{width:min(100% - 40px,760px);margin:0 auto}
-.rainbow{height:8px;background:linear-gradient(90deg,var(--pink) 0 20%,var(--yellow) 20% 40%,var(--green) 40% 60%,var(--turquoise) 60% 80%,var(--purple) 80%)}
-.hero{background:var(--pale);padding:48px 0 40px;border-bottom:1px solid var(--line)}
-.hero .kicker{display:inline-block;margin-bottom:12px;padding:2px 12px;background:var(--white);border:1px solid var(--line);
-color:var(--purple);font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700;font-size:15px}
-.hero p.lead{font-size:17px;margin:0}
-.section{padding:56px 0;border-bottom:1px solid var(--line)}
-.section--cream{background:var(--cream)}
-.shelf-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.shelf-head .num{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--white);
-font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:20px}
-.shelf-head h2{margin:0}
-.c-pink{background:var(--pink)}.c-blue{background:var(--blue)}.c-purple{background:var(--purple)}
-.cards{display:grid;gap:16px}
-.card{display:block;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--turquoise);padding:20px;text-decoration:none}
-.card h3{margin-bottom:8px}.card p{margin:0 0 14px}
-.card .go{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 18px;
-background:var(--deep);color:var(--white);font-weight:700;font-size:17px}
-.card .go::after{content:"";width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
-.card.soon{border-top-color:var(--line)}
-.card.soon .go{background:var(--line);color:var(--ink)}.card.soon .go::after{display:none}
-.tag{display:inline-block;margin-bottom:8px;padding:0 10px;font-size:14px;font-weight:700;color:var(--deep);background:var(--pale);border:1px solid var(--line)}
-.back{display:inline-block;margin:20px 0 0;font-size:15px;color:var(--deep)}
-.tools{display:grid;gap:12px;margin-top:8px}
+.center{text-align:center}
+.topbar{height:6px;background:var(--rose-btn)}
+.section{padding:64px 0}
+.section--bg{background:var(--bg)}
+.section--blush{background:var(--blush-pale)}
+.band{display:block;width:fit-content;margin:0 auto 24px;padding:6px 22px;background:var(--mocha);color:var(--white);
+font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:20px;line-height:1.6;text-align:center}
+.kicker{display:block;margin-bottom:10px;color:var(--rose);font-weight:700;font-size:15px;letter-spacing:.08em}
+.hero{background:var(--bg);padding:56px 0 48px;text-align:center}
+.hero h1{margin-bottom:28px}
+.key{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:700;line-height:1.3}
+.key small{display:block;font-size:22px;margin-bottom:6px}
+.key strong{display:block;font-size:64px;letter-spacing:.12em;color:var(--brown)}
+.hero .lead{margin:28px 0 0;font-size:17px}
+.why{font-weight:700;font-size:20px;line-height:1.7;margin-bottom:8px}
+.wow{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:30px;color:var(--rose);line-height:1.5;margin:0 0 36px}
+.gears{width:min(100%,420px);margin:0 auto 24px}
+.gears text{font-family:"Noto Sans JP",sans-serif;font-weight:700;fill:var(--brown)}
+.walls{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid var(--line)}
+.walls li{padding:16px 4px 16px 36px;border-bottom:1px solid var(--line);position:relative;font-weight:700}
+.walls li::before{content:"";position:absolute;left:8px;top:28px;width:12px;height:12px;background:var(--gear)}
+.cards{display:grid;gap:20px}
+.card{background:var(--white);border:1px solid var(--line);border-top:5px solid var(--gear);padding:22px 20px 20px}
+.card .chip{display:inline-block;margin-bottom:10px;padding:0 12px;background:var(--peach);color:var(--brown);font-size:14px;font-weight:700}
+.card .chip--axis{background:var(--gear);color:var(--white)}
+.card .chip--mama{background:var(--mocha);color:var(--white)}
+.card .wall{margin:0 0 14px;padding:10px 14px;background:var(--blush-pale);font-size:15px}
+.card .wall b{color:var(--rose)}
+.btn{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 20px;
+background:var(--rose-btn);color:var(--white);font-weight:700;font-size:17px;text-decoration:none}
+.btn::after{content:"";flex:none;width:9px;height:9px;margin-left:12px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+.btn--mocha{background:var(--mocha)}
+.btn--off{background:var(--line);color:var(--brown)}.btn--off::after{display:none}
+.btn + .btn{margin-top:10px}
+.btn--float{position:relative;overflow:hidden;animation:float 3s ease-in-out infinite}
+.btn--float::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.btn--float,.btn--float::before{animation:none}}
+.program{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.program li{display:flex;gap:12px;align-items:center;padding:10px 14px;background:var(--white);border:1px solid var(--line);font-weight:700}
+.program li .n{flex:none;width:32px;height:32px;display:grid;place-items:center;background:var(--mocha);color:var(--white);font-size:15px}
+.program li.hl{border-color:var(--gear)}
+.program li.hl .n{background:var(--rose-btn)}
+.program li .sub{display:block;font-size:14px;font-weight:400;color:var(--rose)}
+.back{display:inline-block;margin:20px 0 0;font-size:15px}
+.tools{display:grid;gap:12px;margin-top:8px;text-align:left}
 .tool{border:1px solid var(--line);background:var(--white);padding:18px 20px}
 .tool h3{font-size:18px;margin-bottom:10px}
 .tool audio{width:100%;display:block}
 .tool .note{font-size:14px;margin:8px 0 0}
-.btn{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 20px;
-background:var(--pink);color:var(--white);font-weight:700;font-size:17px;text-decoration:none}
-.btn::after{content:"";width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
-.btn--blue{background:var(--blue)}
-.btn + .btn{margin-top:10px}
+.subhero{background:var(--bg);padding:48px 0 40px}
+.subhero .kicker{margin-bottom:6px}
 .photo{width:min(100%,280px);margin:0 auto 24px;border:1px solid var(--line)}
-.step{margin-top:40px}
-.step:first-child{margin-top:0}
+.step{margin-top:40px}.step:first-child{margin-top:0}
 .step h3{display:flex;gap:10px;align-items:baseline}
-.step h3 .no{color:var(--pink)}
+.step h3 .no{color:var(--rose)}
 .phrases{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .phrases li{padding:14px 0;border-bottom:1px solid var(--line)}
-.phrases .en{display:block;color:var(--deep);font-weight:700;font-size:17px;line-height:1.6}
+.phrases .en{display:block;color:var(--rose);font-weight:700;font-size:17px;line-height:1.6}
 .phrases .ja{display:block;margin-top:4px}
-.caution{margin-top:28px;padding:16px 20px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--yellow)}
+.caution{margin-top:28px;padding:16px 20px;background:var(--blush-pale);border-left:4px solid var(--gear)}
 .caution p{margin:0}
-.footer{padding:32px 0 40px;text-align:center;font-size:14px;color:var(--ink)}
+.footer{padding:32px 0 40px;text-align:center;font-size:14px;background:var(--bg)}
 .footer p{margin:0}
-@media (min-width:720px){body{font-size:17px}h1{font-size:40px}h2{font-size:30px}h3{font-size:20px}
-.cards--2{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr 1fr}.hero{padding:72px 0 56px}.section{padding:72px 0}}
+@media (min-width:720px){body{font-size:17px}h1{font-size:36px}h2{font-size:30px}h3{font-size:20px}
+.key strong{font-size:88px}.cards{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr 1fr}
+.section{padding:80px 0}.wow{font-size:38px}}
 """
+
+FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho+B1:wght@700&display=swap" rel="stylesheet">'
 
 def page(title, body, depth=0):
     up = '../' * depth
@@ -79,16 +107,39 @@ def page(title, body, depth=0):
 <title>{escape(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+{FONTS}
 <link rel="stylesheet" href="{up}assets/site.css">
 </head>
 <body>
-<div class="rainbow" aria-hidden="true"></div>
+<div class="topbar" aria-hidden="true"></div>
 {body}
 <footer class="footer"><div class="inner"><p>{escape(SITE_TITLE)}</p><p>© Read &amp; Talk 2026　無断転載・複製を禁じます。</p></div></footer>
 </body>
 </html>
 """
+
+def gear_path(cx, cy, r_out, r_in, teeth):
+    pts = []
+    step = 2 * math.pi / teeth
+    for i in range(teeth):
+        a = i * step
+        for da, r in ((-0.30, r_in), (-0.18, r_out), (0.18, r_out), (0.30, r_in)):
+            ang = a + da * step * 1.6
+            pts.append(f'{cx + r * math.cos(ang):.1f},{cy + r * math.sin(ang):.1f}')
+    return 'M' + ' L'.join(pts) + ' Z'
+
+def gears_svg():
+    # 「絵本」を軸に、かけ流し・動画・語りかけ・アクティビティが回る図（Day3スライドの図を描き直したもの）
+    parts = []
+    small = [(110, 105, 'かけ流し'), (310, 105, '動画'), (110, 315, '語りかけ'), (310, 315, 'アクティビティ')]
+    for x, y, label in small:
+        parts.append(f'<path d="{gear_path(x, y, 84, 70, 9)}" fill="#F2C1A8"/><circle cx="{x}" cy="{y}" r="56" fill="#F5F3F1"/>')
+        size = 17 if len(label) > 5 else 22
+        parts.append(f'<text x="{x}" y="{y + size * 0.36:.0f}" text-anchor="middle" font-size="{size}">{label}</text>')
+    parts.append(f'<path d="{gear_path(210, 210, 104, 88, 11)}" fill="#E09B9B"/><circle cx="210" cy="210" r="72" fill="#F5F3F1"/>')
+    parts.append('<text x="210" y="226" text-anchor="middle" font-size="44">絵本</text>')
+    return ('<svg class="gears" viewBox="0 0 420 420" role="img" aria-label="絵本を真ん中に、かけ流し・動画・語りかけ・アクティビティがつながる図">'
+            + ''.join(parts) + '</svg>')
 
 def phrases(items):
     lis = ''.join(f'<li><span class="en">{escape(en)}</span><span class="ja">{escape(ja)}</span></li>' for en, ja in items)
@@ -146,55 +197,90 @@ HAIR_PLAY = [
     ("He's looking good!", 'よくなってきたね'),
 ]
 
+# ---------- 5つのプレゼント（壁の言葉はDay3スライド「ステップ１で立ちはだかる壁とは？」より） ----------
+GIFTS = [
+    ('絵本', 'chip--axis', '絵本リスト35冊', 'どんなレベルの絵本がいいかわからない…', 'https://toko-ehon-35.pages.dev/', '絵本リストを見る', True),
+    ('動画', '', '英語動画22選', '理解できる動画が分からない？', 'https://toko-video-22.pages.dev/', '動画22選を見る', True),
+    ('アクティビティ・語りかけ', '', 'マグネット遊び', '工作何したら？英語で声かけできない', 'magnet/', 'マグネット遊びを見る', False),
+    ('アクティビティ・語りかけ', '', '紙のヘアカット遊び', '工作何したら？英語で声かけできない', 'haircut/', 'ヘアカット遊びを見る', False),
+]
+
 def tools(audio, pdf, extra_links=()):
-    links = ''.join(f'<a class="btn btn--blue" href="{escape(u)}" target="_blank" rel="noopener noreferrer">{escape(t)}</a>' for t, u in extra_links)
+    links = ''.join(f'<a class="btn btn--mocha" href="{escape(u)}" target="_blank" rel="noopener noreferrer">{escape(t)}</a>' for t, u in extra_links)
     return f"""<div class="tools">
 <div class="tool"><h3>声かけフレーズを聞く</h3><audio controls preload="none" src="../assets/{audio}"></audio>
 <p class="note">再生すると音が出ます。</p></div>
 <div class="tool"><h3>フレーズを保存する</h3><a class="btn" href="../assets/{pdf}" target="_blank" rel="noopener">フレーズのPDFを開く</a>{links}</div>
 </div>"""
 
+def gift_card(label, chip_cls, title, wall, url, btn, external):
+    target = ' target="_blank" rel="noopener"' if external else ''
+    return (f'<article class="card"><span class="chip {chip_cls}">{escape(label)}</span><h3>{escape(title)}</h3>'
+            f'<p class="wall"><b>こんな壁に</b><br>{escape(wall)}</p>'
+            f'<a class="btn" href="{url}"{target}>{escape(btn)}</a></article>')
+
 def build():
     DIST.mkdir(exist_ok=True)
     (DIST / 'assets').mkdir(exist_ok=True)
+    (DIST / 'magnet').mkdir(exist_ok=True)
+    (DIST / 'haircut').mkdir(exist_ok=True)
     (DIST / 'assets' / 'site.css').write_text(CSS.strip() + '\n')
 
-    # 入口
+    cards = ''.join(gift_card(*g) for g in GIFTS)
+    cards += ('<article class="card"><span class="chip chip--mama">ママの勉強</span><h3>コラボLIVEコレクション</h3>'
+              '<p class="wall">好評だったコラボLIVEを、まとめて見られます。</p>'
+              '<span class="btn btn--off">準備中</span></article>')
+
     home = f"""<header class="hero"><div class="inner">
-<span class="kicker">プレゼント</span>
+<span class="kicker">トコからのプレゼント</span>
 <h1>{escape(SITE_TITLE)}</h1>
-<p class="lead">親子で遊べるアクティビティと、<br>おうち英語を応援するコンテンツを<br>ひとつにまとめました。</p>
+<p class="key"><small>変化の鍵は</small><strong>「連動」</strong></p>
 </div></header>
 <main>
+<section class="section"><div class="inner center">
+<p class="why">なぜ、英語苦手でも<br>なぜ、始めるのが遅くても</p>
+<p class="wow">こんなに効果が出るの？</p>
+<span class="band">「絵本」を軸に<br>「連動」させる</span>
+{gears_svg()}
+<p>絵本を軸に進めるから<br>親子で楽しく続けられる</p>
+</div></section>
+<section class="section section--bg"><div class="inner">
+<h2 class="center">ステップ１で<br>立ちはだかる壁</h2>
+<ul class="walls">
+<li>どんなレベルの絵本がいいかわからない…</li>
+<li>理解できる動画が分からない？</li>
+<li>工作何したら？英語で声かけできない</li>
+</ul>
+<p>このサイトの5つのプレゼントは、この壁に1つずつ答えるものです。絵本・動画・アクティビティ・語りかけを、おうちで今日から連動させてみてください。</p>
+</div></section>
 <section class="section"><div class="inner">
-<div class="shelf-head"><span class="num c-pink">1</span><h2>親子で遊ぶ</h2></div>
-<div class="cards cards--2">
-<a class="card" href="magnet/"><span class="tag">アクティビティ</span><h3>マグネット遊び</h3><p>磁石さがし・迷路・魚釣り・お絵描き。遊びながら使える英語の声かけと音声つき。</p><span class="go">マグネット遊びを見る</span></a>
-<a class="card" href="haircut/"><span class="tag">アクティビティ</span><h3>紙のヘアカット</h3><p>紙で作ったキャラクターの髪を切って遊ぶ工作。作り方と遊ぶときの声かけと音声つき。</p><span class="go">ヘアカットを見る</span></a>
-</div></div></section>
-<section class="section section--cream"><div class="inner">
-<div class="shelf-head"><span class="num c-blue">2</span><h2>英語を応援するコンテンツ</h2></div>
-<div class="cards cards--2">
-<a class="card" href="https://toko-video-22.pages.dev/" target="_blank" rel="noopener"><span class="tag">動画</span><h3>英語動画22選</h3><p>年齢や好きなものから、今のお子さんに合う英語動画を探せます。</p><span class="go">動画22選を見る</span></a>
-<a class="card" href="https://toko-ehon-35.pages.dev/" target="_blank" rel="noopener"><span class="tag">絵本</span><h3>絵本リスト35冊</h3><p>トコの絵本棚から、親子で読みたい絵本を35冊。</p><span class="go">絵本リストを見る</span></a>
-</div></div></section>
-<section class="section"><div class="inner">
-<div class="shelf-head"><span class="num c-purple">3</span><h2>ママの勉強</h2></div>
-<div class="cards">
-<div class="card soon"><span class="tag">コラボLIVE</span><h3>好評だったコラボLIVEのまとめ</h3><p>英語の専門家の方々とのコラボLIVEを、まとめて見られるようにします。</p><span class="go">準備中</span></div>
-</div></div></section>
+<h2 class="center">連動プレゼント5選</h2>
+<div class="cards">{cards}</div>
+</div></section>
+<section class="section section--blush"><div class="inner">
+<span class="band">「連動」できる仕組みを入れた<br>オリジナルプログラム</span>
+<h2 class="center">Read &amp; Talk</h2>
+<ol class="program">
+<li class="hl"><span class="n">1</span><span>絵本講座<span class="sub">連動アクティビティ毎月提供（工作ワークシート・フレーズ集・音声など）</span></span></li>
+<li class="hl"><span class="n">2</span><span>語りかけ講座</span></li>
+<li><span class="n">3</span><span>親子イベント</span></li>
+<li><span class="n">4</span><span>個別相談</span></li>
+<li><span class="n">5</span><span>グループ相談会</span></li>
+<li><span class="n">6</span><span>専用チャット相談</span></li>
+</ol>
+<a class="btn btn--float" href="{RT_URL}" target="_blank" rel="noopener">Read &amp; Talkの説明会を見る</a>
+</div></section>
 </main>"""
     (DIST / 'index.html').write_text(page(SITE_TITLE, home))
 
-    # マグネット
     steps = ''
     for no, title, items, link in MAGNET:
-        btn = f'<p style="margin:16px 0 0"><a class="btn btn--blue" href="{link[1]}" target="_blank" rel="noopener noreferrer">{escape(link[0])}</a></p>' if link else ''
+        btn = f'<p style="margin:16px 0 0"><a class="btn btn--mocha" href="{link[1]}" target="_blank" rel="noopener noreferrer">{escape(link[0])}</a></p>' if link else ''
         steps += f'<div class="step"><h3><span class="no">{no}</span>{escape(title)}</h3>{phrases(items)}{btn}</div>'
-    mag = f"""<header class="hero"><div class="inner">
-<span class="kicker">親子で遊ぶ</span>
+    mag = f"""<header class="subhero"><div class="inner">
+<span class="kicker">アクティビティ・語りかけ</span>
 <h1>マグネット遊びの<br>英語フレーズ</h1>
-<p class="lead">マグネット遊びの時に使えるフレーズです。</p>
+<p>マグネット遊びの時に使えるフレーズです。</p>
 {tools('magnet-phrases.mp3', 'magnet-phrases.pdf')}
 <a class="back" href="../">プレゼントの一覧へ戻る</a>
 </div></header>
@@ -204,11 +290,10 @@ def build():
 </div></section></main>"""
     (DIST / 'magnet' / 'index.html').write_text(page('マグネット遊びの英語フレーズ｜' + SITE_TITLE, mag, 1))
 
-    # ヘアカット
-    hair = f"""<header class="hero"><div class="inner">
-<span class="kicker">親子で遊ぶ</span>
+    hair = f"""<header class="subhero"><div class="inner">
+<span class="kicker">アクティビティ・語りかけ</span>
 <h1>英語×工作をしよう！<br>ヘアカット遊び</h1>
-<p class="lead">Let's be a hairdresser! Paper haircutting activity</p>
+<p>Let's be a hairdresser! Paper haircutting activity</p>
 {tools('haircut-phrases.mp3', 'haircut-phrases.pdf', [('工作の動画（スーパーシンプル）', 'https://youtu.be/pbW-ijqedlo'), ('工作ワークシートPDF', 'https://tocomama.com/ehon/wp-content/uploads/2024/06/caities-classroom-game-craft-haircut.pdf')])}
 <a class="back" href="../">プレゼントの一覧へ戻る</a>
 </div></header>
