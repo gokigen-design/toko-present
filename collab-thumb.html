@@ -1,26 +1,29 @@
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho+B1:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&family=Shippori+Mincho+B1:wght@700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;box-sizing:border-box}
-body{width:800px;height:600px;background:#F5F3F1;font-family:"Noto Sans JP",sans-serif;color:#4A3F38;overflow:hidden}
-.wrap{position:absolute;inset:28px;background:#fff;border:1px solid #E4D8D2;border-top:8px solid #E09B9B;padding:44px 52px}
-.chip{display:inline-block;background:#A5897A;color:#fff;font-weight:700;font-size:22px;padding:2px 16px}
-h1{font-family:"Shippori Mincho B1",serif;font-size:64px;line-height:1.25;margin:22px 0 10px;letter-spacing:.04em}
+body{width:800px;height:600px;background:#F5F3F1;font-family:"Noto Sans JP",sans-serif;color:#4A3F38;overflow:hidden;position:relative}
+.top{position:absolute;left:0;right:0;top:0;height:10px;background:#E09B9B}
+.chip{position:absolute;left:44px;top:46px;background:#A5897A;color:#fff;font-size:24px;padding:2px 16px}
+h1{position:absolute;left:44px;top:96px;font-family:"Shippori Mincho B1",serif;font-size:66px;line-height:1.22;letter-spacing:.03em}
 h1 span{color:#D9505F}
-.sub{font-size:24px;font-weight:700;color:#A5897A;margin-bottom:26px}
-ul{list-style:none;padding:0;display:grid;gap:10px}
-li{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700;background:#FBF1F1;padding:10px 16px;border-left:5px solid #E09B9B}
-li i{flex:none;width:0;height:0;border-left:14px solid #D9505F;border-top:9px solid transparent;border-bottom:9px solid transparent}
-.dots{position:absolute;right:40px;top:40px;display:grid;grid-template-columns:repeat(4,14px);gap:12px}
-.dots b{width:14px;height:14px;background:#F2C1A8}
-.dots b:nth-child(3n){background:#EBBEBE}
-</style></head><body><div class="wrap">
-<div class="dots"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+.toko{position:absolute;right:36px;top:34px;width:270px;height:258px;background:#F2C1A8;overflow:hidden}
+.toko img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:240px}
+.toko b{position:absolute;left:0;bottom:0;background:#D9505F;color:#fff;font-size:24px;padding:2px 14px}
+.x{position:absolute;left:44px;top:282px;font-size:24px;color:#A5897A}
+.guests{position:absolute;left:44px;right:36px;bottom:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g{position:relative;height:250px;overflow:hidden}
+.g img{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);height:200px}
+.g p{position:absolute;left:0;right:0;bottom:0;height:44px;background:#fff;border:1px solid #E4D8D2;text-align:center;font-size:24px;line-height:42px}
+.g1{background:#EBBEBE}.g2{background:#E9DDD6}.g3{background:#F7DCDC}
+</style></head><body>
+<div class="top"></div>
 <span class="chip">トコとゲストの対談</span>
 <h1>コラボ<span>LIVE</span><br>コレクション</h1>
-<p class="sub">好評だったLIVEを、動画とまとめで3本</p>
-<ul>
-<li><i></i>音読協会代表 本澤愛さん</li>
-<li><i></i>English library cafe Natsukoさん</li>
-<li><i></i>バイリンガル子育て くみこさん</li>
-</ul></div></body></html>
+<div class="toko"><img src="_drive/cutouts/toko.png" alt=""><b>トコ</b></div>
+<div class="guests">
+<div class="g g1"><img src="_drive/cutouts/ai.png" alt=""><p>本澤愛さん</p></div>
+<div class="g g2"><img src="_drive/cutouts/natsuko.png" alt=""><p>Natsukoさん</p></div>
+<div class="g g3"><img src="_drive/cutouts/kumiko.png" alt=""><p>くみこさん</p></div>
+</div>
+</body></html>
