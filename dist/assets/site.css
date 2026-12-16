@@ -35,6 +35,10 @@ font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:20px;line-heigh
 .card{background:var(--white);border:1px solid var(--line);border-top:5px solid var(--gear);padding:22px 20px 20px}
 .card .chip{display:inline-block;margin-bottom:10px;padding:0 12px;background:var(--peach);color:var(--brown);font-size:14px;font-weight:700}
 .card .chip--axis{background:var(--gear);color:var(--white)}
+.card--ehon{border-top-color:#9FD3C7;background:#FBFEFD}
+.card.card--ehon .chip--axis{background:#7BBFB0;color:var(--white)}
+.card.card--ehon .wall{background:#E8F5F1}
+.card.card--ehon .wall b{color:#3B7F8F}
 .card .chip--mama{background:var(--mocha);color:var(--white)}
 .card .wall{margin:0 0 14px;padding:10px 14px;background:var(--blush-pale);font-size:15px}
 .card .wall b{color:var(--rose)}

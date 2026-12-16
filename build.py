@@ -50,6 +50,10 @@ font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:20px;line-heigh
 .card{background:var(--white);border:1px solid var(--line);border-top:5px solid var(--gear);padding:22px 20px 20px}
 .card .chip{display:inline-block;margin-bottom:10px;padding:0 12px;background:var(--peach);color:var(--brown);font-size:14px;font-weight:700}
 .card .chip--axis{background:var(--gear);color:var(--white)}
+.card--ehon{border-top-color:#9FD3C7;background:#FBFEFD}
+.card.card--ehon .chip--axis{background:#7BBFB0;color:var(--white)}
+.card.card--ehon .wall{background:#E8F5F1}
+.card.card--ehon .wall b{color:#3B7F8F}
 .card .chip--mama{background:var(--mocha);color:var(--white)}
 .card .wall{margin:0 0 14px;padding:10px 14px;background:var(--blush-pale);font-size:15px}
 .card .wall b{color:var(--rose)}
@@ -258,7 +262,8 @@ def thumb(name, alt):
 def gift_card(label, chip_cls, title, wall, url, btn, external):
     target = ' target="_blank" rel="noopener"' if external else ''
     img = thumb(THUMBS.get(title, 'activity'), title)
-    return (f'<article class="card">{img}<span class="chip {chip_cls}">{escape(label)}</span><h3>{escape(title)}</h3>'
+    cls = 'card card--ehon' if title == '絵本リスト35冊' else 'card'
+    return (f'<article class="{cls}">{img}<span class="chip {chip_cls}">{escape(label)}</span><h3>{escape(title)}</h3>'
             f'<p class="wall"><b>こんな壁に</b><br>{escape(wall)}</p>'
             f'<a class="btn" href="{url}"{target}>{escape(btn)}</a></article>')
 
