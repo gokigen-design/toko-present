@@ -584,7 +584,7 @@ XMAS_STEPS = [
 ]
 XMAS_TALK = [
     ("Let's paint the plate brown.", 'お皿を茶色にぬろう'),
-    ("Put your hand here. I'll trace it.", '手をここに置いてね。なぞるよ'),
+    ("Put your hand here. Let's trace it.", '手をここに置いてね。なぞろうね'),
     ('Wow, these are big antlers!', 'わあ、大きなツノだね！'),
     ('Where does the nose go?', 'お鼻はどこにつける？'),
     ('Rudolph has a red nose!', 'ルドルフは赤いお鼻だね！'),
