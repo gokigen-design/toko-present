@@ -151,6 +151,10 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 .card.card--ehon .wall{grid-column:2;grid-row:4}
 .card.card--ehon .btn{grid-column:2;grid-row:5;margin-bottom:0}
 }
+/* カードのボタンを下にそろえる（横に並んだときに高さが合う） */
+.card{display:flex;flex-direction:column}
+.card .chip{align-self:flex-start}
+.card .btn{margin-top:auto}
 """
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho+B1:wght@700&display=swap" rel="stylesheet">'
