@@ -318,16 +318,7 @@ def build():
 <div class="cards">{cards}</div>
 </div></section>
 <section class="section section--blush"><div class="inner">
-<span class="band">「連動」できる仕組みを入れた<br>オリジナルプログラム</span>
 <h2 class="center">Read &amp; Talk</h2>
-<ol class="program">
-<li class="hl"><span class="n">1</span><span>絵本講座<span class="sub">連動アクティビティ毎月提供（工作ワークシート・フレーズ集・音声など）</span></span></li>
-<li class="hl"><span class="n">2</span><span>語りかけ講座</span></li>
-<li><span class="n">3</span><span>親子イベント</span></li>
-<li><span class="n">4</span><span>個別相談</span></li>
-<li><span class="n">5</span><span>グループ相談会</span></li>
-<li><span class="n">6</span><span>専用チャット相談</span></li>
-</ol>
 <a class="btn btn--float" href="{RT_URL}" target="_blank" rel="noopener">Read &amp; Talkについて詳しく見る</a>
 </div></section>
 </main>"""
