@@ -143,6 +143,14 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 .ph-before{border:1px solid var(--rose);background:var(--white);padding:16px 20px;margin:0 0 32px}
 .ph-before h2{font-size:22px;margin:0 0 8px}
 .ph-before ul{margin:0;padding-left:1.2em}
+@media (min-width:720px){
+.card.card--ehon{grid-column:1/-1;display:grid;grid-template-columns:58% 1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:36px;padding:0 36px 0 0}
+.card.card--ehon .card-img{grid-column:1;grid-row:1/7;width:100%;height:100%;margin:0;border-bottom:0;border-right:1px solid var(--line)}
+.card.card--ehon .chip{grid-column:2;grid-row:2;justify-self:start}
+.card.card--ehon h3{grid-column:2;grid-row:3;font-size:26px}
+.card.card--ehon .wall{grid-column:2;grid-row:4}
+.card.card--ehon .btn{grid-column:2;grid-row:5;margin-bottom:0}
+}
 """
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho+B1:wght@700&display=swap" rel="stylesheet">'
@@ -303,7 +311,7 @@ def build():
 <li>理解できる動画が分からない？</li>
 <li>工作何したら？英語で声かけできない</li>
 </ul>
-<p>このギフトボックスの5つのプレゼントは、この壁に1つずつ答えるものです。</p>
+<p>この壁を越えるヒントを、5つのプレゼントにまとめました。</p>
 </div></section>
 <section class="section"><div class="inner">
 <h2 class="center">ギフトボックスの中身</h2>
