@@ -114,6 +114,7 @@ details.point .body{padding:0 4px 20px}
 details.point ul{margin:0 0 16px;padding-left:1.4em}
 .points-label{margin:32px 0 8px;font-weight:700;color:var(--mocha)}
 .card-img{display:block;width:calc(100% + 40px);max-width:none;margin:-20px -20px 16px;aspect-ratio:3/2;object-fit:cover;object-position:center;border-bottom:1px solid var(--line)}
+.btn + .effect{margin-top:12px}
 .effect{margin:0 0 8px;border:1px solid var(--line);background:var(--white)}
 .effect summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:12px 18px;cursor:pointer;list-style:none;font-weight:700;font-size:17px;line-height:1.6;color:var(--brown)}
 .effect summary::-webkit-details-marker{display:none}
@@ -131,6 +132,7 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 .act .for b{display:block;color:var(--rose);font-size:15px}
 .act ul{margin:0 0 16px;padding-left:1.3em}
 .live-illust{display:block;width:100%;max-width:520px;height:auto;margin:24px auto 0}
+.rt-lead{text-align:center;font-weight:700;line-height:2;margin:0 0 28px}
 .footer{padding:32px 0 40px;text-align:center;font-size:14px;background:var(--bg)}
 .footer p{margin:0}
 @media (min-width:720px){body{font-size:17px}h1{font-size:36px}h2{font-size:30px}h3{font-size:20px}
@@ -144,17 +146,19 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 .ph-before h2{font-size:22px;margin:0 0 8px}
 .ph-before ul{margin:0;padding-left:1.2em}
 @media (min-width:720px){
-.card.card--ehon{grid-column:1/-1;display:grid;grid-template-columns:58% 1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:36px;padding:0 36px 0 0}
-.card.card--ehon .card-img{grid-column:1;grid-row:1/7;width:100%;height:100%;margin:0;border-bottom:0;border-right:1px solid var(--line)}
+.card.card--ehon{grid-column:1/-1;display:grid;grid-template-columns:58% 1fr;grid-template-rows:1fr auto auto auto auto auto 1fr;column-gap:36px;padding:0 36px 0 0}
+.card.card--ehon .card-img{grid-column:1;grid-row:1/8;width:100%;height:100%;margin:0;border-bottom:0;border-right:1px solid var(--line)}
 .card.card--ehon .chip{grid-column:2;grid-row:2;justify-self:start}
 .card.card--ehon h3{grid-column:2;grid-row:3;font-size:26px}
 .card.card--ehon .wall{grid-column:2;grid-row:4}
 .card.card--ehon .btn{grid-column:2;grid-row:5;margin-bottom:0}
+.card.card--ehon .btn + .btn{grid-row:6}
 }
 /* カードのボタンを下にそろえる（横に並んだときに高さが合う） */
 .card{display:flex;flex-direction:column}
 .card .chip{align-self:flex-start}
 .card .btn{margin-top:auto}
+.card .btn + .btn{margin-top:10px}
 """
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho+B1:wght@700&display=swap" rel="stylesheet">'
@@ -263,10 +267,12 @@ HAIR_PLAY = [
 # ---------- 5つのプレゼント（壁の言葉はDay3スライド「ステップ１で立ちはだかる壁とは？」より） ----------
 GIFTS = [
     ('絵本', 'chip--axis', '絵本リスト35冊', 'どんなレベルの絵本がいいかわからない…', 'https://toko-ehon-35.pages.dev/', '絵本リストを見る', True),
-    ('動画', '', '英語動画22選', '理解できる動画が分からない？', 'https://toko-video-22.pages.dev/', '動画22選を見る', True),
+    ('動画', '', '英語動画22選', '質の良い、見せても安心な動画が分からない…', 'https://toko-video-22.pages.dev/', '動画22選を見る', True),
     ('アクティビティ・語りかけ', '', 'マグネット遊び・ヘアカット遊び', '工作何したら？英語で声かけできない', 'activity/', 'アクティビティを見る', False),
 ]
 THUMBS = {'絵本リスト35冊': 'ehon', '英語動画22選': 'video'}
+# 2026/12/17 トコさんの解説動画（Googleドライブ。4GBあり、サイトには置けないのでリンクで開く）
+VIDEO_BTNS = {'絵本リスト35冊': ('解説動画を見る', 'https://drive.google.com/file/d/1W_c-N0CUt8yNJm0aJFQBb8tD09vUUDrs/view')}
 
 def tools(audio, pdf, extra_links=()):
     links = ''.join(f'<a class="btn btn--mocha" href="{escape(u)}" target="_blank" rel="noopener noreferrer">{escape(t)}</a>' for t, u in extra_links)
@@ -283,9 +289,13 @@ def gift_card(label, chip_cls, title, wall, url, btn, external):
     target = ' target="_blank" rel="noopener"' if external else ''
     img = thumb(THUMBS.get(title, 'activity'), title)
     cls = 'card card--ehon' if title == '絵本リスト35冊' else 'card'
+    video = ''
+    if title in VIDEO_BTNS:
+        v_text, v_url = VIDEO_BTNS[title]
+        video = f'<a class="btn btn--mocha" href="{escape(v_url)}" target="_blank" rel="noopener noreferrer">{escape(v_text)}</a>'
     return (f'<article class="{cls}">{img}<span class="chip {chip_cls}">{escape(label)}</span><h3>{escape(title)}</h3>'
-            f'<p class="wall"><b>こんな壁に</b><br>{escape(wall)}</p>'
-            f'<a class="btn" href="{url}"{target}>{escape(btn)}</a></article>')
+            f'<p class="wall"><b>こんなお悩みに</b><br>{escape(wall)}</p>'
+            f'<a class="btn" href="{url}"{target}>{escape(btn)}</a>{video}</article>')
 
 def build():
     DIST.mkdir(exist_ok=True)
@@ -303,26 +313,30 @@ def build():
               '<a class="btn" href="collab-live/">コラボLIVEコレクションを見る</a></article>')
 
     home = f"""<header class="hero"><div class="inner">
-<span class="kicker">3days講座 参加者限定プレゼント</span>
+<span class="kicker">LINE友だち特典</span>
 <h1>おうち英語<br>ギフトボックス</h1>
-<p class="role">おうち英語の最初の壁に、<br>今日からすぐ使える形で答える<br>5つのプレゼントです。</p>
+<p class="role">おうち英語に必要な要素が<br>全てここに。<br>今日からすぐに使えるコンテンツ集めました。</p>
 </div></header>
 <main>
 <section class="section section--bg"><div class="inner">
-<h2 class="center">ステップ１で<br>立ちはだかる壁</h2>
+<h2 class="center">こんなお悩みがスッキリ！</h2>
 <ul class="walls">
 <li>どんなレベルの絵本がいいかわからない…</li>
-<li>理解できる動画が分からない？</li>
+<li>質の良い、見せても安心な動画が分からない…</li>
 <li>工作何したら？英語で声かけできない</li>
+<li>文字読みのスタート、何をすればいい？</li>
+<li>おうち英語で大切な考え方、どこで学べばいいの？</li>
 </ul>
-<p>この壁を越えるヒントを、5つのプレゼントにまとめました。</p>
+<p>このお悩みを解決するヒントを、5つのプレゼントにまとめました。</p>
 </div></section>
 <section class="section"><div class="inner">
 <h2 class="center">ギフトボックスの中身</h2>
 <div class="cards">{cards}</div>
 </div></section>
 <section class="section section--blush"><div class="inner">
+<span class="kicker center">ひとりで頑張るおうち英語は、<br>もうおしまい。</span>
 <h2 class="center">Read &amp; Talk</h2>
+<p class="rt-lead">絵本の読み聞かせから、<br>日英の児童書を読み進める日まで。<br>10年後もその子の味方になる英語力を、<br>同じ想いの仲間と支え合いながら育てていく<br>講座＆コミュニティです。</p>
 <a class="btn btn--float" href="{RT_URL}" target="_blank" rel="noopener">Read &amp; Talkについて詳しく見る</a>
 </div></section>
 </main>"""
@@ -417,6 +431,7 @@ def build_activity():
 <span class="kicker">アクティビティ・語りかけ</span>
 <h1>親子で遊ぶ<br>英語アクティビティ</h1>
 <p>絵本で出会ったことばを、遊びの中で使ってみる。おうちにあるもので、今日からできる2つの遊びです。</p>
+<a class="btn btn--mocha" href="https://drive.google.com/file/d/1sMBE_lNxMectIg-KG1Jp_P2pKjKyUy9L/view" target="_blank" rel="noopener noreferrer">アクティビティ完全ガイド（動画）を見る</a>
 <details class="effect">
 <summary>アクティビティで、どんな効果があるの？</summary>
 <div class="body"><ul>
