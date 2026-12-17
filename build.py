@@ -159,6 +159,16 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 .card .chip{align-self:flex-start}
 .card .btn{margin-top:auto}
 .card .btn + .btn{margin-top:10px}
+/* FV：とこさんとプレゼントの画像 */
+.hero.hero--fv{padding:0 0 48px}
+.fv-img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.fv-text{padding:32px 20px 0}
+@media (min-width:900px){
+.hero.hero--fv{padding:0}
+.fv{display:grid;grid-template-columns:38% 1fr;align-items:center;max-width:1280px;margin:0 auto}
+.fv-img{grid-column:2;grid-row:1}
+.fv-text{grid-column:1;grid-row:1;padding:48px 24px 48px 40px}
+}
 """
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho+B1:wght@700&display=swap" rel="stylesheet">'
@@ -312,10 +322,13 @@ def build():
               '<p class="wall">好評だったコラボLIVE3本を、動画とまとめで見られます。</p>'
               '<a class="btn" href="collab-live/">コラボLIVEコレクションを見る</a></article>')
 
-    home = f"""<header class="hero"><div class="inner">
+    home = f"""<header class="hero hero--fv"><div class="fv">
+<img class="fv-img" src="assets/fv.webp" alt="プレゼントの箱と絵本にかこまれたトコ" width="1536" height="1024">
+<div class="fv-text">
 <span class="kicker">LINE友だち特典</span>
 <h1>おうち英語<br>ギフトボックス</h1>
 <p class="role">おうち英語に必要な要素が<br>全てここに。<br>今日からすぐに使えるコンテンツ集めました。</p>
+</div>
 </div></header>
 <main>
 <section class="section section--bg"><div class="inner">

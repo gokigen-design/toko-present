@@ -144,3 +144,13 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 .card .chip{align-self:flex-start}
 .card .btn{margin-top:auto}
 .card .btn + .btn{margin-top:10px}
+/* FV：とこさんとプレゼントの画像 */
+.hero.hero--fv{padding:0 0 48px}
+.fv-img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.fv-text{padding:32px 20px 0}
+@media (min-width:900px){
+.hero.hero--fv{padding:0}
+.fv{display:grid;grid-template-columns:38% 1fr;align-items:center;max-width:1280px;margin:0 auto}
+.fv-img{grid-column:2;grid-row:1}
+.fv-text{grid-column:1;grid-row:1;padding:48px 24px 48px 40px}
+}
