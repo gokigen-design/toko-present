@@ -136,6 +136,13 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 @media (min-width:720px){body{font-size:17px}h1{font-size:36px}h2{font-size:30px}h3{font-size:20px}
 .key strong{font-size:88px}.cards{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr 1fr}.acts{grid-template-columns:1fr 1fr}
 .section{padding:80px 0}.wow{font-size:38px}}
+.ph-sum{font-weight:700;color:var(--rose);margin:0 0 8px}
+.ph-how{background:var(--white);border:1px solid var(--line);padding:12px 16px;margin:0 0 16px}
+.ph-how b{display:block;color:var(--rose);font-size:15px}
+.ph-page{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid var(--line)}
+.ph-before{border:1px solid var(--rose);background:var(--white);padding:16px 20px;margin:0 0 32px}
+.ph-before h2{font-size:22px;margin:0 0 8px}
+.ph-before ul{margin:0;padding-left:1.2em}
 """
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho+B1:wght@700&display=swap" rel="stylesheet">'
@@ -276,6 +283,9 @@ def build():
     (DIST / 'assets' / 'site.css').write_text(CSS.strip() + '\n')
 
     cards = ''.join(gift_card(*g) for g in GIFTS)
+    cards += ('<article class="card">' + thumb('phonics', 'フォニックス遊び5選のワークシート') + '<span class="chip">フォニックス</span><h3>フォニックス遊び5選</h3>'
+              '<p class="wall">印刷して、切って、すぐ遊べる！<br>英語絵本が「ひとりで読める」へ。1日5分の親子あそび</p>'
+              '<a class="btn" href="phonics/">フォニックス遊びを見る</a></article>')
     cards += ('<article class="card">' + thumb('collab', 'コラボLIVEの様子') + '<span class="chip chip--mama">ママの勉強</span><h3>コラボLIVEコレクション</h3>'
               '<p class="wall">好評だったコラボLIVE3本を、動画とまとめで見られます。</p>'
               '<a class="btn" href="collab-live/">コラボLIVEコレクションを見る</a></article>')
@@ -438,7 +448,45 @@ def build_activity():
 </div></section></main>"""
     (DIST / 'activity' / 'index.html').write_text(page('親子で遊ぶ英語アクティビティ｜' + SITE_TITLE, body, 1))
 
+# フォニックス遊び5選（とこさんのPDF「フォニックス遊びワークシート(印刷用)」の言葉のまま）2026/12/17
+PHONICS = [
+    ('1', '音さがし', 'おうちの中で、その音で始まるものを探す', 'ママ「/b/ で始まるもの、どーれだ？」→ おうちの中で探して、見つけたものを下にかこう！（絵や文字で）', 2),
+    ('2', '最初の音カルタ', 'ママが音を言う → 子どもが絵カードを取る', '切ってならべる → ママが /a/ /b/ /c/ /d/ /m/ /s/ と音だけ言う → 子どもがその音の絵をパッと取る！', 3),
+    ('3', '体で文字づくり', 'カードの文字を体で作って、音を言う', '切って裏返す → 1枚めくって、親子で体で文字を作ろう → 最後に音を言う！', 4),
+    ('4', '音ビンゴ', 'ママが音を言う → 子どもがマルをつける', 'よびふだを切って袋に入れる → ママが1枚引いて音を言う → 子どもはその文字にマル。1列そろったら Bingo！', 5),
+    ('5', '音の入れかえ', '最初の文字カードを入れかえて、単語を作る', '切る →「at」「ig」の前に文字カードを置いて読んでみよう。c + at = cat！ h + at = hat！', 6),
+]
+
+def build_phonics():
+    (DIST / 'phonics').mkdir(exist_ok=True)
+    steps = ''
+    for no, title, summary, how, pg in PHONICS:
+        steps += (f'<div class="step"><h3><span class="no">{no}</span>{escape(title)}</h3>'
+                  f'<p class="ph-sum">{escape(summary)}</p>'
+                  f'<p class="ph-how"><b>遊び方</b>{escape(how)}</p>'
+                  f'<img class="ph-page" src="../assets/phonics/page{pg}.webp" alt="{escape(title)}のワークシート" width="900" height="1272" loading="lazy"></div>')
+    body = f"""<header class="subhero"><div class="inner">
+<span class="kicker">印刷して、切って、すぐ遊べる！</span>
+<h1>おうちでできる<br>フォニックス遊び5選</h1>
+<p>英語絵本が「ひとりで読める」へ。1日5分の親子あそび</p>
+<div class="tools"><div class="tool"><h3>ワークシートを印刷する</h3><a class="btn" href="../assets/phonics.pdf" target="_blank" rel="noopener">印刷用のPDFを開く</a>
+<p class="note">A4で6ページです。</p></div></div>
+<a class="back" href="../">プレゼントの一覧へ戻る</a>
+</div></header>
+<main><section class="section"><div class="inner">
+<div class="ph-before"><h2>はじめる前に</h2><ul>
+<li>A4で印刷して、線にそって切るだけ。厚紙に印刷すると長く使えます</li>
+<li>文字の名前（エー、ビー）ではなく、音（ア、ブッ）で言うのがコツ</li>
+<li>できたら大げさにほめて、1回5分で終わりにしよう</li>
+</ul></div>
+{steps}
+<div class="center"><a class="btn" href="../assets/phonics.pdf" target="_blank" rel="noopener">印刷用のPDFを開く</a></div>
+<div class="center"><a class="back" href="../">プレゼントの一覧へ戻る</a></div>
+</div></section></main>"""
+    (DIST / 'phonics' / 'index.html').write_text(page('フォニックス遊び5選｜' + SITE_TITLE, body, 1))
+
 if __name__ == '__main__':
+    build_phonics()
     build_activity()
     build_collab()
     build()

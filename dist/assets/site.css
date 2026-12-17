@@ -121,3 +121,10 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 @media (min-width:720px){body{font-size:17px}h1{font-size:36px}h2{font-size:30px}h3{font-size:20px}
 .key strong{font-size:88px}.cards{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr 1fr}.acts{grid-template-columns:1fr 1fr}
 .section{padding:80px 0}.wow{font-size:38px}}
+.ph-sum{font-weight:700;color:var(--rose);margin:0 0 8px}
+.ph-how{background:var(--white);border:1px solid var(--line);padding:12px 16px;margin:0 0 16px}
+.ph-how b{display:block;color:var(--rose);font-size:15px}
+.ph-page{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid var(--line)}
+.ph-before{border:1px solid var(--rose);background:var(--white);padding:16px 20px;margin:0 0 32px}
+.ph-before h2{font-size:22px;margin:0 0 8px}
+.ph-before ul{margin:0;padding-left:1.2em}
