@@ -205,6 +205,20 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 }
 .fv-limit{padding:16px 20px 0;text-align:center}
 .fv-limit .hero-limit{margin:0}
+/* Read & Talk：親子で絵本を読む写真の上に、白い文字（エモい見せ方） */
+.rt-emo{position:relative;padding:88px 0 300px;color:#fff;text-align:center;text-shadow:0 1px 14px rgba(60,35,30,.45);
+background:linear-gradient(rgba(70,45,40,.42),rgba(70,45,40,.30) 60%,rgba(70,45,40,0) 82%),url(rt-tall.webp) center bottom/cover no-repeat}
+.rt-emo .kicker{color:#F6D9D6;font-size:17px;letter-spacing:.12em}
+.rt-emo .rt-line{display:block;width:48px;height:1px;margin:18px auto 22px;background:#E9C98F}
+.rt-emo h2{color:#fff;font-size:40px;letter-spacing:.08em}
+.rt-emo .rt-lead{color:#fff;font-size:17px;line-height:1.95;margin:24px 0 40px}
+.rt-emo .rt-lead .rt-key{color:#F8DCD8}
+.rt-emo .btn{max-width:420px;margin:0 auto}
+@media (min-width:720px){
+.rt-emo{padding:110px 0 340px;background-image:linear-gradient(rgba(70,45,40,.40),rgba(70,45,40,.28) 60%,rgba(70,45,40,0) 85%),url(rt-wide.webp)}
+.rt-emo h2{font-size:52px}
+.rt-emo .rt-lead{font-size:18px}.rt-emo .rt-lead .rt-key{font-size:24px}
+}
 """
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho+B1:wght@700&display=swap" rel="stylesheet">'
@@ -377,11 +391,12 @@ def build():
 <h2 class="center">ギフトボックスの中身</h2>
 <div class="cards">{xmas_section()}{cards}</div>
 </div></section>
-<section class="section section--blush"><div class="inner">
+<section class="rt-emo"><div class="inner">
 <span class="kicker center">ひとりで頑張るおうち英語は、<br>もうおしまい。</span>
+<span class="rt-line" aria-hidden="true"></span>
 <h2 class="center">Read &amp; Talk</h2>
 <div class="rt-lead"><p>絵本の読み聞かせから、<br>日英の児童書を読み進める日まで。</p><p class="rt-key">10年後も、<br>その子の味方になる英語力を。</p><p>同じ想いの仲間と支え合いながら<br>育てていく、講座＆コミュニティです。</p></div>
-<a class="btn btn--float" href="{RT_URL}" target="_blank" rel="noopener">Read &amp; Talkについて詳しく見る</a>
+<a class="btn btn--float" href="{RT_URL}" target="_blank" rel="noopener">Read &amp; Talkの詳細を見る</a>
 </div></section>
 </main>"""
     (DIST / 'index.html').write_text(page(SITE_TITLE, home))
