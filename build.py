@@ -132,7 +132,10 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 .act .for b{display:block;color:var(--rose);font-size:15px}
 .act ul{margin:0 0 16px;padding-left:1.3em}
 .live-illust{display:block;width:100%;max-width:520px;height:auto;margin:24px auto 0}
-.rt-lead{text-align:center;font-weight:700;line-height:2;margin:0 0 28px}
+.rt-lead{margin:4px 0 28px;text-align:center;font-family:"Shippori Mincho B1","Yu Mincho",serif;font-weight:700;font-size:16px;line-height:1.85;letter-spacing:.02em}
+.rt-lead p{margin:0 0 12px}
+.rt-lead .rt-key{margin:16px 0;font-size:19px;line-height:1.6;color:var(--rose)}
+@media (min-width:720px){.rt-lead{font-size:17px}.rt-lead .rt-key{font-size:22px}}
 .footer{padding:32px 0 40px;text-align:center;font-size:14px;background:var(--bg)}
 .footer p{margin:0}
 @media (min-width:720px){body{font-size:17px}h1{font-size:36px}h2{font-size:30px}h3{font-size:20px}
@@ -165,6 +168,43 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 @media (min-width:720px){.hero.hero--fv{padding:32px 0 8px}.fv{max-width:960px}}
 .fv-title{margin:0;font-size:inherit;line-height:0}
 .fv-img{display:block;width:100%;height:auto;aspect-ratio:3/2}
+/* 2026/12 クリスマス限定（12/25まで）。期間が終わったら XMAS_ON を False にする */
+.card--xmas{grid-column:1/-1;border-top-color:#B8202E;background:var(--white)}
+.card--xmas .chip--xmas{background:#B8202E;color:var(--white)}
+.card--xmas .wall{background:#EEF6F0}
+.card--xmas .wall b{color:#2E7D4F}
+.card--xmas .btn{background:#B8202E}
+.hero-limit{display:inline-block;margin:0 0 8px;padding:8px 20px;border:2px solid #B8202E;background:var(--white);color:#B8202E;font-weight:700;font-size:16px;line-height:1.6;text-decoration:none}
+.xmas-note{margin:12px 0 0;font-size:14px;text-align:center}
+.xm-things{display:grid;gap:16px;align-items:start}
+.xm-things img{width:min(100%,260px);margin:0 auto;border:1px solid var(--line)}
+.xm-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.xm-steps li{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start;padding:14px;background:var(--white);border:1px solid var(--line);border-left:4px solid #B8202E}
+.xm-steps img{width:104px;height:104px;object-fit:cover;border:1px solid var(--line)}
+.xm-steps .n{display:block;color:#B8202E;font-weight:700;font-size:15px}
+.xm-steps .ja{display:block;font-weight:700;line-height:1.7}
+.xm-steps .en{display:block;margin-top:4px;font-size:14px;color:#2E7D4F;line-height:1.6}
+.xm-sheet{margin-top:40px;text-align:center}
+.subhero--xmas{background:#FBEDED}
+.subhero--xmas .kicker{color:#B8202E}
+.xm-hero-img{width:100%;max-width:520px;margin:0 0 20px;border:1px solid var(--line)}
+.xm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xm-list li{padding:10px 12px;background:var(--white);border:1px solid var(--line);line-height:1.5}
+.xm-list .ja{display:block;font-weight:700}
+.xm-list .en{display:block;font-size:13px;color:#2E7D4F}
+.subhero--xmas .tool .btn,.xm-sheet .btn{background:#B8202E}
+.xm-sheet img{width:min(100%,420px);margin:0 auto 16px;border:1px solid var(--line)}
+@media (min-width:720px){.xm-things{grid-template-columns:1fr 240px}.xm-steps{grid-template-columns:1fr 1fr}}
+@media (min-width:720px){
+.card.card--xmas{display:grid;grid-template-columns:50% 1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:32px;padding:0 32px 0 0}
+.card.card--xmas .card-img{grid-column:1;grid-row:1/7;width:100%;height:100%;margin:0;border-bottom:0;border-right:1px solid var(--line)}
+.card.card--xmas .chip{grid-column:2;grid-row:2;justify-self:start}
+.card.card--xmas h3{grid-column:2;grid-row:3;font-size:24px}
+.card.card--xmas .wall{grid-column:2;grid-row:4}
+.card.card--xmas .btn{grid-column:2;grid-row:5;margin-top:0}
+}
+.fv-limit{padding:16px 20px 0;text-align:center}
+.fv-limit .hero-limit{margin:0}
 """
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho+B1:wght@700&display=swap" rel="stylesheet">'
@@ -320,7 +360,7 @@ def build():
 
     home = f"""<header class="hero hero--fv"><div class="fv">
 <h1 class="fv-title"><img class="fv-img" src="assets/fv-banner.webp" alt="LINE友だち特典 おうち英語ギフトボックス おうち英語に必要な要素が全てここに 今日からすぐに使えるコンテンツ集めました" width="1536" height="1024"></h1>
-</div></header>
+</div>{xmas_badge()}</header>
 <main>
 <section class="section section--bg"><div class="inner">
 <h2 class="center">こんなお悩みがスッキリ！</h2>
@@ -335,12 +375,12 @@ def build():
 </div></section>
 <section class="section"><div class="inner">
 <h2 class="center">ギフトボックスの中身</h2>
-<div class="cards">{cards}</div>
+<div class="cards">{xmas_section()}{cards}</div>
 </div></section>
 <section class="section section--blush"><div class="inner">
 <span class="kicker center">ひとりで頑張るおうち英語は、<br>もうおしまい。</span>
 <h2 class="center">Read &amp; Talk</h2>
-<p class="rt-lead">絵本の読み聞かせから、<br>日英の児童書を読み進める日まで。<br>10年後もその子の味方になる英語力を、<br>同じ想いの仲間と支え合いながら育てていく<br>講座＆コミュニティです。</p>
+<div class="rt-lead"><p>絵本の読み聞かせから、<br>日英の児童書を読み進める日まで。</p><p class="rt-key">10年後も、<br>その子の味方になる英語力を。</p><p>同じ想いの仲間と支え合いながら<br>育てていく、講座＆コミュニティです。</p></div>
 <a class="btn btn--float" href="{RT_URL}" target="_blank" rel="noopener">Read &amp; Talkについて詳しく見る</a>
 </div></section>
 </main>"""
@@ -507,7 +547,81 @@ def build_phonics():
 </div></section></main>"""
     (DIST / 'phonics' / 'index.html').write_text(page('フォニックス遊び5選｜' + SITE_TITLE, body, 1))
 
+# ---------- 12/25までのクリスマス限定（トコさんのCanva「A Reindeer Craft」より） ----------
+XMAS_ON = True
+XMAS_THINGS = [
+    ('paper plate', '紙皿'),
+    ('brown craft paint', '茶色の絵の具'),
+    ('googly eyes', '動く目玉（ギョロ目シール）'),
+    ('glue stick', 'スティックのり'),
+    ('pencil / pen', 'えんぴつ・ペン'),
+    ('scissors', 'はさみ'),
+    ('red pom pom', '赤いポンポン'),
+    ('different shades of brown construction paper', '色のちがう茶色の画用紙'),
+]
+XMAS_STEPS = [
+    ('Paint the bottom of a paper plate with the brown craft paint.', '紙皿の裏を茶色の絵の具でぬる'),
+    ("Trace both of your hands on a dark brown piece of construction paper and cut them out. These are going to be your reindeer's antlers!", 'こげ茶の画用紙に両手をなぞって切りとる。これがトナカイのツノになるよ！'),
+    ('To make the muzzle, cut a small oval out of light brown paper.', '明るい茶色の紙を小さなだ円に切って、口のまわりを作る'),
+    ('To make ears, cut big and small ear shapes from two shades of brown paper.', '2色の茶色の紙で、大きい耳と小さい耳を切る'),
+    ('Put all the parts together with glue.', 'ぜんぶのパーツをのりで貼り合わせる'),
+    ("All done! You can try Santa's face, too!", 'できあがり！サンタさんの顔も作ってみてね'),
+]
+XMAS_TALK = [
+    ("Let's paint the plate brown.", 'お皿を茶色にぬろう'),
+    ("Put your hand here. I'll trace it.", '手をここに置いてね。なぞるよ'),
+    ('Wow, these are big antlers!', 'わあ、大きなツノだね！'),
+    ('Where does the nose go?', 'お鼻はどこにつける？'),
+    ('Rudolph has a red nose!', 'ルドルフは赤いお鼻だね！'),
+    ("What's your reindeer's name?", 'トナカイさんのお名前は？'),
+    ("It's so cute! Let's hang it on the wall / on the Christmas tree!", 'とっても可愛いね！壁にかけよう／クリスマスツリーに飾ろう'),
+]
+
+def xmas_section():
+    if not XMAS_ON:
+        return ''
+    return ('<article class="card card--xmas" id="xmas">' + thumb('reindeer-done', '紙皿で作ったトナカイの完成図')
+            + '<span class="chip chip--xmas">12/25までクリスマス限定プレゼント</span>'
+            '<h3>紙皿deトナカイを作るアクティビティ</h3>'
+            '<p class="wall"><b>声かけ付き</b><br>英語の声かけフレーズつきで、親子でクリスマス工作を楽しめます。</p>'
+            '<a class="btn" href="christmas/">トナカイを作ってみる</a></article>')
+
+def xmas_badge():
+    if not XMAS_ON:
+        return ''
+    return '<p class="fv-limit"><a class="hero-limit" href="#xmas">🎄 12/25まで限定プレゼント配布中</a></p>'
+
+def build_xmas():
+    if not XMAS_ON:
+        return
+    (DIST / 'christmas').mkdir(exist_ok=True)
+    nums = '①②③④⑤⑥'
+    steps = ''.join(f'<li><img src="../assets/reindeer/step{i}.webp" alt="作り方{nums[i-1]}の写真" width="280" height="280" loading="lazy">'
+                    f'<div><span class="n">{nums[i-1]}</span><span class="ja">{escape(ja)}</span><span class="en">{escape(en)}</span></div></li>'
+                    for i, (en, ja) in enumerate(XMAS_STEPS, 1))
+    things = ''.join(f'<li><span class="ja">{escape(ja)}</span><span class="en">{escape(en)}</span></li>' for en, ja in XMAS_THINGS)
+    body = f"""<header class="subhero subhero--xmas"><div class="inner">
+<img class="xm-hero-img" src="../assets/thumbs/reindeer.webp" alt="A Reindeer Craft" width="1200" height="800">
+<span class="kicker">12/25までクリスマス限定プレゼント</span>
+<h1>紙皿deトナカイを<br>作ろう！</h1>
+<p>Let's make a reindeer craft. 紙皿と画用紙で作れる、クリスマスの親子工作です。</p>
+<div class="tools"><div class="tool"><h3>作り方シートを印刷する</h3><a class="btn" href="../assets/reindeer-craft.pdf" target="_blank" rel="noopener">印刷用のPDFを開く</a>
+<p class="note">A4で1ページです。</p></div>
+<div class="tool"><h3>参考動画を見る</h3><a class="btn btn--mocha" href="https://www.youtube.com/live/73HF1wB1z2E" target="_blank" rel="noopener noreferrer">参考動画（スーパーシンプル）</a>
+<p class="note">Super Simple 公式の「Christmas Time - Caitie's Classroom Live!」です。</p></div></div>
+<a class="back" href="../">プレゼントの一覧へ戻る</a>
+</div></header>
+<main><section class="section"><div class="inner">
+<div class="step"><h3><span class="no">1</span>用意するもの　Things you need</h3><div class="xm-things"><ul class="xm-list">{things}</ul><img src="../assets/reindeer/things.webp" alt="用意するもの（紙皿・画用紙・絵の具など）" width="428" height="340" loading="lazy"></div></div>
+<div class="step"><h3><span class="no">2</span>作り方　How to make</h3><ol class="xm-steps">{steps}</ol></div>
+<div class="step"><h3><span class="no">3</span>作りながらの声かけ</h3>{phrases(XMAS_TALK)}</div>
+<div class="xm-sheet"><h3>印刷用の作り方シート</h3><img src="../assets/reindeer/page.webp" alt="A Reindeer Craft の作り方シート" width="900" height="1273" loading="lazy"><a class="btn" href="../assets/reindeer-craft.pdf" target="_blank" rel="noopener">印刷用のPDFを開く</a></div>
+<div class="center"><a class="back" href="../">プレゼントの一覧へ戻る</a></div>
+</div></section></main>"""
+    (DIST / 'christmas' / 'index.html').write_text(page('紙皿deトナカイ｜' + SITE_TITLE, body, 1))
+
 if __name__ == '__main__':
+    build_xmas()
     build_phonics()
     build_activity()
     build_collab()

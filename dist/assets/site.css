@@ -117,7 +117,10 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 .act .for b{display:block;color:var(--rose);font-size:15px}
 .act ul{margin:0 0 16px;padding-left:1.3em}
 .live-illust{display:block;width:100%;max-width:520px;height:auto;margin:24px auto 0}
-.rt-lead{text-align:center;font-weight:700;line-height:2;margin:0 0 28px}
+.rt-lead{margin:4px 0 28px;text-align:center;font-family:"Shippori Mincho B1","Yu Mincho",serif;font-weight:700;font-size:16px;line-height:1.85;letter-spacing:.02em}
+.rt-lead p{margin:0 0 12px}
+.rt-lead .rt-key{margin:16px 0;font-size:19px;line-height:1.6;color:var(--rose)}
+@media (min-width:720px){.rt-lead{font-size:17px}.rt-lead .rt-key{font-size:22px}}
 .footer{padding:32px 0 40px;text-align:center;font-size:14px;background:var(--bg)}
 .footer p{margin:0}
 @media (min-width:720px){body{font-size:17px}h1{font-size:36px}h2{font-size:30px}h3{font-size:20px}
@@ -150,3 +153,40 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 @media (min-width:720px){.hero.hero--fv{padding:32px 0 8px}.fv{max-width:960px}}
 .fv-title{margin:0;font-size:inherit;line-height:0}
 .fv-img{display:block;width:100%;height:auto;aspect-ratio:3/2}
+/* 2026/12 クリスマス限定（12/25まで）。期間が終わったら XMAS_ON を False にする */
+.card--xmas{grid-column:1/-1;border-top-color:#B8202E;background:var(--white)}
+.card--xmas .chip--xmas{background:#B8202E;color:var(--white)}
+.card--xmas .wall{background:#EEF6F0}
+.card--xmas .wall b{color:#2E7D4F}
+.card--xmas .btn{background:#B8202E}
+.hero-limit{display:inline-block;margin:0 0 8px;padding:8px 20px;border:2px solid #B8202E;background:var(--white);color:#B8202E;font-weight:700;font-size:16px;line-height:1.6;text-decoration:none}
+.xmas-note{margin:12px 0 0;font-size:14px;text-align:center}
+.xm-things{display:grid;gap:16px;align-items:start}
+.xm-things img{width:min(100%,260px);margin:0 auto;border:1px solid var(--line)}
+.xm-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.xm-steps li{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start;padding:14px;background:var(--white);border:1px solid var(--line);border-left:4px solid #B8202E}
+.xm-steps img{width:104px;height:104px;object-fit:cover;border:1px solid var(--line)}
+.xm-steps .n{display:block;color:#B8202E;font-weight:700;font-size:15px}
+.xm-steps .ja{display:block;font-weight:700;line-height:1.7}
+.xm-steps .en{display:block;margin-top:4px;font-size:14px;color:#2E7D4F;line-height:1.6}
+.xm-sheet{margin-top:40px;text-align:center}
+.subhero--xmas{background:#FBEDED}
+.subhero--xmas .kicker{color:#B8202E}
+.xm-hero-img{width:100%;max-width:520px;margin:0 0 20px;border:1px solid var(--line)}
+.xm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xm-list li{padding:10px 12px;background:var(--white);border:1px solid var(--line);line-height:1.5}
+.xm-list .ja{display:block;font-weight:700}
+.xm-list .en{display:block;font-size:13px;color:#2E7D4F}
+.subhero--xmas .tool .btn,.xm-sheet .btn{background:#B8202E}
+.xm-sheet img{width:min(100%,420px);margin:0 auto 16px;border:1px solid var(--line)}
+@media (min-width:720px){.xm-things{grid-template-columns:1fr 240px}.xm-steps{grid-template-columns:1fr 1fr}}
+@media (min-width:720px){
+.card.card--xmas{display:grid;grid-template-columns:50% 1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:32px;padding:0 32px 0 0}
+.card.card--xmas .card-img{grid-column:1;grid-row:1/7;width:100%;height:100%;margin:0;border-bottom:0;border-right:1px solid var(--line)}
+.card.card--xmas .chip{grid-column:2;grid-row:2;justify-self:start}
+.card.card--xmas h3{grid-column:2;grid-row:3;font-size:24px}
+.card.card--xmas .wall{grid-column:2;grid-row:4}
+.card.card--xmas .btn{grid-column:2;grid-row:5;margin-top:0}
+}
+.fv-limit{padding:16px 20px 0;text-align:center}
+.fv-limit .hero-limit{margin:0}
