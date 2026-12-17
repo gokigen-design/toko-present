@@ -147,5 +147,6 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 /* FV：文言入りのバナー画像（案1） */
 .hero.hero--fv{padding:0}
 .fv{max-width:1280px;margin:0 auto}
+@media (min-width:720px){.hero.hero--fv{padding:32px 0 8px}.fv{max-width:960px}}
 .fv-title{margin:0;font-size:inherit;line-height:0}
 .fv-img{display:block;width:100%;height:auto;aspect-ratio:3/2}

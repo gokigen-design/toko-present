@@ -162,6 +162,7 @@ details.point ul{margin:0 0 16px;padding-left:1.4em}
 /* FV：文言入りのバナー画像（案1） */
 .hero.hero--fv{padding:0}
 .fv{max-width:1280px;margin:0 auto}
+@media (min-width:720px){.hero.hero--fv{padding:32px 0 8px}.fv{max-width:960px}}
 .fv-title{margin:0;font-size:inherit;line-height:0}
 .fv-img{display:block;width:100%;height:auto;aspect-ratio:3/2}
 """
@@ -318,7 +319,7 @@ def build():
               '<a class="btn" href="collab-live/">コラボLIVEコレクションを見る</a></article>')
 
     home = f"""<header class="hero hero--fv"><div class="fv">
-<h1 class="fv-title"><img class="fv-img" src="assets/fv-banner.webp" alt="LINE友だち特典 おうち英語ギフトボックス。おうち英語に必要な要素が全てここに。今日からすぐに使えるコンテンツ集めました。" width="1536" height="1024"></h1>
+<h1 class="fv-title"><img class="fv-img" src="assets/fv-banner.webp" alt="LINE友だち特典 おうち英語ギフトボックス おうち英語に必要な要素が全てここに 今日からすぐに使えるコンテンツ集めました" width="1536" height="1024"></h1>
 </div></header>
 <main>
 <section class="section section--bg"><div class="inner">
