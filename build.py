@@ -2,6 +2,9 @@
 # 文章はとこさんのPDF・Day3スライドの言葉をそのまま使う。作り直すときは python3 build.py
 # 色と言葉の元：Canva「【Day3最終】2026年3 DAY3」の「変化の鍵は連動」「絵本を軸に連動させる」の各スライド
 import math
+import os
+import shutil
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from html import escape
 from collab_data import LIVES
@@ -373,7 +376,7 @@ def build():
               '<a class="btn" href="collab-live/">コラボLIVEコレクションを見る</a></article>')
 
     home = f"""<header class="hero hero--fv"><div class="fv">
-<h1 class="fv-title"><img class="fv-img" src="assets/fv-banner.webp" alt="LINE友だち特典 おうち英語ギフトボックス おうち英語に必要な要素が全てここに 今日からすぐに使えるコンテンツ集めました" width="1536" height="1024"></h1>
+<h1 class="fv-title"><img class="fv-img" src="assets/{FV_BANNER}" alt="LINE友だち特典 おうち英語ギフトボックス おうち英語に必要な要素が全てここに 今日からすぐに使えるコンテンツ集めました" width="1536" height="1024"></h1>
 </div>{xmas_badge()}</header>
 <main>
 <section class="section section--bg"><div class="inner">
@@ -563,7 +566,12 @@ def build_phonics():
     (DIST / 'phonics' / 'index.html').write_text(page('フォニックス遊び5選｜' + SITE_TITLE, body, 1))
 
 # ---------- 12/25までのクリスマス限定（トコさんのCanva「A Reindeer Craft」より） ----------
-XMAS_ON = True
+# 2026/12/26 0:00（日本時間）を過ぎて組み立てると、クリスマスの内容が消えて冬のバナーに替わる。
+# 26日の朝の組み立ては .github/workflows の schedule が動かす。手元で確かめるとき：BUILD_NOW=2026-12-26T06:00 python3 build.py
+JST = timezone(timedelta(hours=9))
+NOW = datetime.fromisoformat(os.environ['BUILD_NOW']).replace(tzinfo=JST) if os.environ.get('BUILD_NOW') else datetime.now(JST)
+XMAS_ON = NOW < datetime(2026, 12, 26, tzinfo=JST)
+FV_BANNER = 'fv-banner.webp' if XMAS_ON else 'fv-banner-fuyu.webp'
 XMAS_THINGS = [
     ('paper plate', '紙皿'),
     ('brown craft paint', '茶色の絵の具'),
@@ -608,6 +616,9 @@ def xmas_badge():
 
 def build_xmas():
     if not XMAS_ON:
+        # トナカイのページを消して、前のリンクから来た人は一覧へ送る
+        shutil.rmtree(DIST / 'christmas', ignore_errors=True)
+        (DIST / '_redirects').write_text('/christmas / 302\n/christmas/* / 302\n')
         return
     (DIST / 'christmas').mkdir(exist_ok=True)
     nums = '①②③④⑤⑥'

@@ -3,6 +3,11 @@ name: 公開
 on:
   push:
     branches: [main]
+  # 12/26の朝（日本時間 6:17・7:17・8:17）に組み立て直して、クリスマスの内容を消す。遅れや抜けに備えて3回。終わったら消してよい
+  schedule:
+    - cron: '17 21 25 12 *'
+    - cron: '17 22 25 12 *'
+    - cron: '17 23 25 12 *'
   workflow_dispatch:
 concurrency:
   group: deploy
